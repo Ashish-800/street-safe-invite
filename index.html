@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Street Safe · Safety Circle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#50112c;color:#fff6ec;font:17px/1.5 system-ui}main{max-width:32rem;margin:auto;padding:32px 20px}h1,h2{font:normal 2.4rem/1.08 Georgia,serif;letter-spacing:-1px}h1{font-size:1.7rem;font-style:italic;margin:0 0 40px}section{background:#fef4e8;color:#50112c;padding:24px;border-radius:24px}h2{margin:12px 0}small{color:#ad391b;font-weight:bold;letter-spacing:2px}code{display:block;font-size:1.1rem;overflow-wrap:anywhere;margin:18px 0}a{color:inherit}a.open,button{display:block;text-align:center;width:100%;background:#50112c;color:#fff6ec;font:inherit;font-weight:600;border:1px solid;border-radius:12px;padding:12px;margin:10px 0;text-decoration:none}button{background:transparent;color:#50112c;cursor:pointer}footer{font-size:.9rem;padding:16px}svg{float:right;width:84px}
+</style><main><svg viewBox="0 0 100 65" fill="none" stroke="#ffddba" stroke-width="2"><circle cx="50" cy="25" r="23"/><circle cx="26" cy="40" r="23"/><circle cx="74" cy="40" r="23"/></svg><h1>Street Safe</h1>
+<section><small>SAFETY CIRCLE</small><h2>A trusted connection</h2>
+<p id="note">Ask the sender for a fresh invitation link or enter their code in Circle.</p>
+<div id="invite" hidden><code id="token"></code><a class="open" id="open">Open Street Safe</a><button id="copy">Copy code</button>
+<p>Open Circle → Enter code. Check the sender before accepting. Tell them your confirmation code in person or on a trusted call.</p></div>
+<p>Joining a circle does not share your location.</p></section>
+<footer>Private Android test · <a href="https://github.com/Ashish-800/street-safe-android/releases">Install the latest APK</a> using a GitHub account with access. If you don’t have access, ask the organizer for the APK. SOS is simulated.</footer></main>
+<script>
+const token=location.hash.slice(1);
+history.replaceState(null,"",location.pathname);
+const el=id=>document.getElementById(id);
+if(/^[a-f0-9]{24}$/.test(token)){
+ el("invite").hidden=false;
+ el("note").textContent="This invitation lasts 24 hours and works once. Keep the link private.";
+ el("open").href="com.ashish800.streetsafe://circle/join#"+token;
+ el("token").textContent=token.match(/.{4}/g).join(" ");
+ el("copy").onclick=async()=>{try{await navigator.clipboard.writeText(token);el("copy").textContent="Copied"}catch{el("copy").textContent="Select and copy the code above"}};
+}
+</script></html>
